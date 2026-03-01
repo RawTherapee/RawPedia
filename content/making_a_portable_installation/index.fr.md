@@ -1,16 +1,11 @@
 ---
-title: Making a Portable Installation
+title: Réaliser une installation portable
 contributors:
   - Lebarhon
 tags:
   - 'General Information'
 ---
 
-<div class="pagetitle">
-
-Réaliser une installation portable
-
-</div>
 
 RawTherapee et le répertoire cache peuvent être installés de façon
 autonome sur une clé USB ou tout autre périphérique de stockage de
@@ -47,7 +42,7 @@ définis par l'exécutable, appelés respectivement `mycache` et
 `mysettings`, donc dans `E:\RawTherapee\mycache` et
 `E:\RawTherapee\mysettings`.
 
-Voir aussi la page [Où sont les fichiers ?](file_paths/fr)
+Voir aussi la page [Où sont les fichiers ?](file_paths)
 pour savoir comment choisir un endroit différent pour ces deux
 répertoires.
 
@@ -86,4 +81,4 @@ répertoire *config* de RawTherapee sur la clé USB. Vous avez
 spécifiquement besoin du fichier "*options*", du fichier personnalisé
 "*camconst.json*" si vous en avez créé un et de tout profil personnalisé
 PP3, ICC, DCP et LCP. La page [Où sont les
-fichiers](File_Paths/fr.md) décrit où les trouver
+fichiers](file_paths) décrit où les trouver
