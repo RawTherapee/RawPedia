@@ -1,5 +1,7 @@
 ---
 title: Wavelet Levels
+aliases: 
+    - wavelet
 contributors:
   - DrSlony
   - Thanatomanic

@@ -7,4 +7,4 @@ tags:
   - 'Advanced Tab'
 ---
 
-1.  REDIRECT [Wavelets/fr](wavelets/fr)
+1.  REDIRECT [Wavelets](wavelets)
