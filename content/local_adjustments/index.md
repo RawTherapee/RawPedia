@@ -1,6 +1,6 @@
 ---
 title: Local Adjustments
-date: 2026-02-09
+date: 2026-04-01
 contributors:
   - Jdc - Jacques Desmis
   - DrSlony
@@ -613,6 +613,114 @@ Arbitrarily we have chosen the following settings:
 width="600" />
 <figcaption>gradLCHScopeFeather1.jpg</figcaption>
 </figure>
+
+#### How to change Local Contrast & Clarity and Sharp Mask
+
+I will only elaborate on the concept of Local contrast with wavelets. This tool is a combination of several wavelet-based tools. It's an "all-in-one" solution. It doesn't use any masks or layers and relies solely on signal processing.
+
+I started with the algorithm I developed around 2012 or 2013 (which has been adopted by other open-source software) and the "Contrast enhancement" version in Abstract Profiles.
+
+[See Contrast Enhancement - Abstract Profiles](color_management/#contrast-enhancement)
+
+The essential improvement is the ability, if necessary, to modify the amplitude (the gradient) of the local contrast according to the level of decomposition. With the default value (1) the settings should be suitable in the vast majority of cases. However, for example, to accentuate the dramatic effect of a sky, you can increase this gradient on the higher decomposition levels up to 512x512 pixels or 1024x1024 pixels. Or, of course, do the opposite.  
+
+The general problem with any algorithm that uses wavelets is that of halos and artifacts. I'm not saying they don't exist at all, but I think they are well controlled.
+
+Note that this algorithm is an "all-in-one" solution... It combines (and improves upon) what you can find in Contrast By Details Levels, Wavelet Levels (with edge sharpness), and Contrast Enhancement (AP). You will notice that the "Clarity" function is directly accessible.  
+
+The 3 key points for using the set are:
+* the double slider "Wavelet levels"
+* the curve "Local contrast"
+* merge luma (Clarity).
+
+<figure>
+<img src="sewavcont.jpg" title="sewavcont.jpg" width="600" />
+<figcaption>Local contrast using Wavelets</figcaption>
+</figure>
+
+##### Wavelets levels
+
+Range of wavelet levels used throughout the Wavelets module.
+
+The numbers associated with Top-left and Bottom-left represent the minimum decomposition levels used. The numbers associated with Top-right and Bottom-right represent the maximum decomposition levels used.
+
+If the respective values ​​of Top-left and Bottom-left, or Top-right and Bottom-right, are different, a transition is applied.
+* 0 - means a 2x2 pixels decomposition. 
+* 1 - means a 4x4 pixels decomposition.
+* 2 - means a 8x8 pixels decomposition.
+* 3 - means a 16x16 pixels decomposition.
+* 4 - means a 32x32 pixels decomposition.
+* 5 - means a 64x64 pixels decomposition.
+* 6 - means a 128x128 pixels decomposition.
+* 7 - means a 256x256 pixels decomposition.
+* 8 - means a 512x512 pixels decomposition.
+* 9 - means a 1024x1024 pixels decomposition.
+
+The values ​​8 and 9 assume, in order to be perceived in the Preview, that the size of the Preview is sufficient.
+
+##### Show modified areas with Wavelets
+
+Wavelet decomposition: Shows the changes made by the wavelet settings (only luminance).\n\nYou see the changes made to the decomposed image, factoring in the deltaE and transitions, when you modify the wavelet settings. Note that this is different from Wavelet levels in the Advanced tab in which you always see the results of the decomposition.
+
+##### Prevent decomposition contrast high & low light
+
+Allows you to avoid, for all 'wavelet' functions which implement contrast, modifying the very low lights and the very high lights.
+
+##### Settings
+
+**Attenuation response**
+
+The effect of the local contrast adjustment is stronger for medium-contrast details and weaker for high and low-contrast details.
+
+This slider controls how quickly the effect dampens towards the extreme contrasts.
+
+The higher the value of the slider, the wider the range of contrasts that will receive the full effect of the local contrast adjustment and the higher the risk of generating artifacts.\nThe lower the value, the more the effect will be pinpointed towards a narrow range of contrast values.
+
+**Offset**
+
+Offset modifies the balance between low contrast and high contrast details.
+
+High values will amplify contrast changes to the higher contrast details, whereas low values will amplify contrast changes to low contrast details.
+
+By using a low Attenuation response value you can select which contrast values will be enhanced.
+
+**Gradient levels**
+
+Adjust local contrast for high and medium decomposition levels.
+* Medium corresponds to a Top-right value greater than 3. 
+* High corresponds to a Top-right value greater than 5.
+
+##### Clarity & Sharp Mask
+
+This algorithm combines two decompositions of the same image and recombines them using different processes, It involves significant system resources.
+* From levels 0 to Bottom-right = 4 (included) 'Sharp mask' is enabled.
+* Starting from levels 5 – Top-right or Bottom-right and above: 'Clarity' is enabled.
+* In the case of the 'Sharp Mask' the change of level is similar to changing the radius in the 'Unsharp Mask'. 
+* For 'Clarity' a level change results in a greater or lesser three-dimensional volume effect on the image. 
+
+**Merge luma**
+
+'Merge luma' is used to select the intensity of the desired effect on luminance.
+
+**Merge chroma**
+
+*'Merge chroma' is used to select the intensity of the desired effect on chrominance.
+
+##### An example
+
+<figure>
+<img src="contex.jpg" title="contex.jpg" width="800" />
+<figcaption>Local contrast using Wavelets Example</figcaption>
+</figure>
+
+Raw file (Creative Common Attribution-share Alike 4.0):
+[14](https://drive.google.com/file/d/1GdqejdnbW1kJFNY6y9sdQDlF2rCEGMCu/view?usp=sharing)
+
+pp3 file: [Pagodas 0 pp3](dsc1629-0.pp3 "dsc1629-0.pp3")
+
+[See Tutorial Game Changer - Pagodas](tutorials/game_changer/pagodas)
+
+###### Settings 
 
 #### Six ways to change the exposure and lift the shadows
 
@@ -2892,7 +3000,7 @@ processing chain. Other aspects such as the HDR monitor characteristics
   the dynamic range (DR). If an image has a DR of 15Ev before the LA
   module, it has approximately the same value after the LA module (any
   differences will be due to user adjustments).
-  [Jzazbz - a new experimental CAM? (Cam16 & JzCzHz)](CIECAM02#Jzazbz_-_a_new_experimental_CAM_(Cam16_&_JzCzHz) "wikilink").
+  [Jzazbz - a new experimental CAM? (Cam16 & JzCzHz)](CIECAM02#jzazbz---a-new-experimental-cam-cam16--jzczhz "wikilink").
   However, while Lab allows low light levels (less than 0.005 cd/m2) to
   be taken into account, this is not the case for highlights \> 120
   cd/m2 because of the use of gamma. Nevertheless, Lab preserves
@@ -2978,10 +3086,22 @@ described in the two previous paragraphs, it was decided:
     - Gamma: modifies the effect on the highlights.
     - Slope: allows you to lighten the shadows.
     - Midtones: adjusts midtones.
-    - Highlight attenuation: completes the processing carried out by
+      - To avoid color shifts, you can choose where this algorithm is located: a) before gamma and slope; b) after gamma and slope; c) after the entire CAM16 process
+    - Attenuation threshold: completes the processing carried out by
       gamma, slope and midtones by causing a slight lowering of
       highlights. Please note this does not replace Highlight
       reconstruction.
+    - Tone Mapping Operators : Complements the processing performed by Gamma, Slope and Midtones by applying either:
+      * asymptotic highlight attenuation
+      * or tone mapping.
+        Please note that this does not replace highlight reconstruction.
+      * Ev based: attenuates highlights using an exponential function.
+      * Gamma based: attenuates highlights using a hyperbolic function and partial tone mapping.
+      * Slope based: uses tone mapping. Slope (gray balance) acts on the dynamic range and affects shadows and contrast. 'Scale Yb scene' is a function of White Ev.
+      * RGB channel slope: similar to 'Slope based', but differentiable for each R, G, B channel. Attenuation threshold modifies mid gray and shadow/highlight balance.
+      * Sigmoid based: applies Sigmoid tone mapping with the Contrast and Skew sliders. Display white point (cd/m2) adjusts the maximum screen luminance. This new version of Sigmoid is incompatible with versions 5.11 and earlier..
+      * TRC based: applies a simplified Tone Response Curve (TRC) to each individual R, G, B channel. Modifies the gamma by adjusting the shadow/highlight distribution (levels). 'Relative gamma' mode is a simplified method that takes into account the Slope. 'Highlight attenuation threshold' reduces the effect on the highlights.
+      * For the RGB operators 'RGB channel slope' and 'TRC based', the 'Invert color' checkbox simulates a film negative function.
 
 <!-- -->
 
@@ -3085,6 +3205,40 @@ Conditions is ticked.
 <img src="cam16exp.jpg" title="Cam16exp.jpg" width="600" />
 <figcaption>Cam16exp.jpg</figcaption>
 </figure>
+
+##### CAM16 Image Adjustments - settings
+<figure>
+<img src="cam16imadju.jpg" title="cam16imadju.jpg" width="600" />
+<figcaption>Cam16image adjustments</figcaption>
+</figure>
+
+CAM16 Image adjustments has similar features to CIECAM02, but with fewer options. 
+
+[Tutorial CIECAM](ciecam02/#color-appearance--lighting-ciecam0216-et-color-appearance-cam16--jzczhz---tutorial)
+
+The 'Red Green Blue' function offers the same functionality, allowing for deltaE and local corrections.
+
+[Red green blue](ciecam02/#red---green---blue---hue-rotation-h---saturation-s---brightness-curve-q)
+
+##### CAM16 Final Gain & Gamut Compression
+<figure>
+<img src="cam16final.jpg" title="cam16final.jpg" width="600" />
+<figcaption>Cam16 Final Gain & Gamut Compression</figcaption>
+</figure>
+
+**Target Gamut**
+Placed at the end of Selective Editing > Color Appearance (CAM16 & JzCzHz), takes into account, only for CAM16 & JzCzHz, everything preceding the current Spot, this tool allows you to compress the data to fit into the output profile.
+
+This output gamut compression is much simpler than at the beginning of the processing pipeline because unless the user has exaggerated the settings, the gamut will already be close to the Working Profile, hence the simplified graphical interface.
+
+More often than not, you will not see any changes to the image or the histogram when using Gamut Compression. This is because it does not convert the data from Working profile (often Rec2020) to Target Gamut (often sRGB), but compresses it to fit the Target gamut (often sRGB) while remaining in Working profile (often Rec2020), and the upstream treatments must have preserved the gamut. The effect is visible on Led’s, flowers with high saturation. On a normal landscape or portrait, there is most often no change.
+
+**Gain (Ev)**
+Modifies global image appearance, similar to the Exposure slider, by applying a positive or negative Ev adjustment to the RGB data. This allows for better control of either the color gamut or the saturation; for the latter, small values ​​of plus or minus 0.1 to 0.4 are sufficient. Higher gain values ​​allow for future use with HDR displays.
+
+**Note**
+The term 'final' can be misleading. It all depends on the user's actual process. If 'Selective Editing > Color Appearance (CAM16 & JzCzHz)' is the last processing step, then 'final' truly signifies the end of the process, and the values ​​displayed are the final ones. If the user chooses to use other processing steps such as 'Exposure', 'Abstract Profile', or 'Color Appearance & Lighting', etc., then 'final' only signifies the end of the 'CAM16' process.
+
 
 ##### Cam16 tutorial with an HDR image
 
@@ -3829,7 +3983,7 @@ several 'stretches' in normal GHS or inverse GHS, in 'Global', 'Full
 image' or 'Normal spot' mode. MM is much simpler mathematically and has a simpler user interface. It gives the correct result (almost) with the default settings (or with few changes). It should be suitable in most cases. However, it lacks an Inverse mode and is less efficient in extreme cases. There's nothing stopping you from mixing them, a first RT-spot with MM, and a second with GHS, for example in 'Inverse' mode to mitigate the effects in an area that's too heavily modified (sky, sun...).
 
 #### Hyperbolics and others asymptotiques
-Both GHS and MM use hyperbolic functions, but of a different nature. Michaelis' function can work without problems in any data range (it's best to put it in [0, 1]). GHS assumes the data is in [0, 1] otherwise it clips the data, which is unfortunate. This has significant consequences in terms of code and for users.
+Both GHS and MM use hyperbolic functions, but of a different nature. Michaelis' function can work without problems in any data range (it's best to put it in [0, 1]). GHS assumes the data is in [0, 1] otherwise it clips the data, which is unfortunate. This has significant consequences in terms of code and for users. This data is in 32-bit real format, and nothing prevents the action of GHS from causing the limits to be exceeded. The output of GHS is unbounded.
 
 There are several types of hyperbolic functions, all sharing, despite their different mathematical principles, the common characteristic of implementing asymptotic functions that approach a value without ever reaching it (a typical example being highlights):
 * Those that use the usual functions 'sinh' (hyperbolic sinus) , 'cosh' (hyperbolic cosinus) , 'tanh' (hyperbolic tangent), or even compositions of functions exp(x) and exp(-x). GHS falls into this category. Its distinctive feature (hence the term 'Generalized') is that the formula changes seamlessly depending on the settings... this is what makes it remarkable. I've attached the ‘Desmos’ demonstration (feel free to expand the left panel to see the formulas). But it is complex to implement and for users  [GHS - Desmos](https://www.desmos.com/calculator/xufftbzks6?lang=fr)
@@ -3951,14 +4105,13 @@ will be minimal, or even unnecessary.
 It can be used in a second GHS spot after a first GHS spot in Global or 'Full image' 
 mode, most often with 'Spot method = Normal spot', to, for example, darken sky or sunset.
 
-To allow Inverse GHS to work, the 'Stretch factor (D)' must be between 0.001 and 0.002 
-and the checkbox 'Auto Black point & White point' should be disabled. 
+To allow Inverse GHS to work the checkbox 'Auto Black point & White point' should be disabled. 
 
 
 ##### The need to fine-tune White Point (linear WP) and Black Point (linear BP)
 
 The algorithm developed by David Payne and Mike Cranfield assumes that
-all image data to be processed is in the interval \[0 ,1\].
+all image data to be processed is in the interval \[0 ,1\] (32-bit real format)
 
 - Negative values or values greater than 1 will be ignored (clipped).
 - If shooting conditions or upstream processing reduce the practical
@@ -3982,40 +4135,35 @@ all image data to be processed is in the interval \[0 ,1\].
 ###### Associated Tooltips
 **Black point/White point**: Sets the 'Black point (linear BP)', 'White point (linear WP)' for a linear stretch.
 
-* 'Black Point (linear BP)' and 'White Point (linear WP)' settings are only available if the 'Stretch factor (D)' is between 0.001 and 0.002. This is to avoid altering the histogram.
-
-* When the stretch factor is 0.002 or less, all stretch settings except for 'Black point' and 'White point' will have no effect.
 * 'Black point (linear BP)' and 'White point (linear WP)' settings are sensitive to the general settings upstream of GHS i.e. highlight reconstruction, white balance and RAW processes.
 * To have relevant 'Black Point (linear BP)' and 'White Point (linear WP)' settings, the entire image must be analyzed. It is recommended to use 'Fit whole image to screen - Shortcut Alt-f'.
-* To allow Inverse GHS or Matrix conversion (AgX, Jz, Cat16) to work the 'Stretch factor (D)' must be between 0.001 and 0.002 and the checkbox 'Auto Black point & White point' disabled. 
+* To allow Inverse GHS or Matrix conversion (AgX, Jz, Cat16) to work the 'Auto Black point & White point' must be disabled. 
 
 **Black point** Sets the black point for a linear image stretch.
 * In normal GHS mode, negative slider values lift the shadows linearly to avoid excessive noise and facilitate 
 * For positive slider values, the histogram is shifted to the left. For raw images, you can also use the more precise Raw Black Points > Dehaze in the Raw tab.
 * Increases in contrast due to the linear stretch will be evenly distributed over the image.
 * You can adjust a linear black point offset to either: a)account for noise in the deep shadows. b) adjust the histogram.
-* Set 'Stretch factor (D)' to 0.001 to adjust the sliders.
 * The label 'Clipped pixel count Shadows:x Highlights:y' shows the number of pixels that would be clipped without adjusting the two sliders.
 * The label ‘Pixel values - Darkest:w Lightest:z’ shows you the minimum and maximum values in the range [0, 1].
 * The label 'RGB values - R:r G:g B:b' shows you the maximum values for each channel.
 * The label 'Dynamic Range GHS (Ev)' shows you the Dynamic Range, which uses the value of the highest and the lowest of the 3 RGB channels, instead of the luminance.
 
 * In  Inverse GHS mode the behavior is reversed and there are possible interactions with the White point. In the majority of cases, especially when using a second GHS Spot, the adjustments will be small, or even unnecessary.
-* To activate the Inverse GHS checkbox, it may be necessary to move the 'Stretch factor' slider from 0.001 to 0.002. This will work only if the checkbox 'Auto Black point & White point' is disabled. 
+* To activate the Inverse GHS checkbox, the checkbox 'Auto Black point & White point' must be disabled. 
 
 **White point** Sets the White point for a linear stretch of the image. Any pixel with value greater than the white point input will be clipped and the data lost.
 * Contrast gained by performing the linear stretch will be evenly distributed over the image, which will be brightened. Pixels with values greater than the white point will appear white and have a value of 1.0.
 * Setting this parameter to a value greater than 1 will extend the dynamic range at the high end.
 * The 'Highlight reconstruction' method has a very strong impact on the white-point value.
 
-* Set 'Stretch factor (D)' to 0.001 to adjust the sliders.
 * The label 'Clipped pixel count - Shadows:x Highlights=y' shows you the number of pixels that would be clipped without adjusting the two sliders.
 * The label 'Pixel values - Darkest:w Lightest:z' shows you the minimum and maximum values in the range [0, 1].
 * The label 'RGB values - R:r G:g B:b' shows you the maximum values for each channel.
 * The label 'Dynamic Range GHS (Ev)' shows you the Dynamic Range, which uses the value of the highest and the lowest of the 3 RGB channels, instead of the luminance.
 
 * In Inverse GHS mode the behavior is reversed and there are possible interactions with the black point.
-* To allow Inverse GHS to work the 'Stretch factor (D)' must be between 0.001 and 0.002 and the checkbox 'Auto Black point & White point' disabled.
+* To allow Inverse GHS to work the checkbox 'Auto Black point & White point' must be disabled.
 
 **Auto Black point & White point** Automatically adjust the 'Black point' and 'White point' values.
 * Not available in Inverse GHS mode and must be disabled to allow Inverse GHS to work. It must be disabled (and re-enabled) in order to change 'Matrix conversion (AgX, JzAzBz, Cat16)'.
@@ -4027,10 +4175,7 @@ all image data to be processed is in the interval \[0 ,1\].
 
 ##### Recommendations
 
-<figure>
-<img src="./gamu-profil1.jpg" title="Gamu-profil1.jpg" width="600" />
-<figcaption>Gamu-profil1.jpg</figcaption>
-</figure>
+![gamu-profil1.jpg](gamu-profil1.jpg "gamu-profil1.jpg")
 
 To make these settings easier, set the 'gamut' knob so that the data and
 histogram use the same values as those - linear + working profile - used
@@ -4038,10 +4183,7 @@ by GHS. While setting (linear WP) and (linear BP), observe the
 histogram. On the left, the histogram should be close to the vertical
 axis, with no off-gamut values (linear BP). On the right, the histogram
 should be close to the vertical axis, with no out-of-gamut values (linear WP). The setting of (linear WP) is particularly influenced by the
-activation of Highlight reconstruction. I recommend neutralizing the
-action of GHS - Stretch factor (D) defaults to 0.001, this initializes
-the system (all other settings default) - so as not to interfere with WP
-and BP settings and histogram reading. In 'Inverse GHS' mode, the White
+activation of Highlight reconstruction. In 'Inverse GHS' mode, the White
 point (linear WP) and Black point (linear BP) settings must be
 different. For example, a value of 1.8 for (linear WP) will be required
 in GHS mode and perhaps 0.8 in Inverse GHS mode. In addition, there is
@@ -4067,7 +4209,7 @@ Be careful :
 
 **Comments**
 Performs the entire GHS processing, including Matrix conversion either AgX or JzAzBz or Cat16. For JzAzBz and Cat16 you have the choice between a transformation in RGB mode or in XYZ mode (preferably).
-* To allow this matrix to be enabled or disabled, the 'Stretch factor (D)' must be between 0.001 and 0.002 and 'Auto Black point and White point' disabled.
+* To allow this matrix to be enabled or disabled the 'Auto Black point and White point' must be disabled.
 * You need to re-enable 'Auto Black point and White point' to recalculate the values ​​of 'linear BP', 'linear WP' and 'Symmetry point (SP)'.
 
 
@@ -4239,9 +4381,7 @@ To help the user understand what GHS and its inverse function are (a little bit 
 As you can see:
 - 'Stretch factor (D)' only has positive values.
 - There are no 'contrast' or 'lightness' sliders, no more 'middle grey' or 'pivot'.
-- Interestingly, I use very low values ​​of (D) as 'special' values ​​(0.001 or 0.002) to activate certain functions: settings for White Point (linear WP), Black Point (linear BP), Symmetry point (SP), and Inverse GHS.
 
-It's important to understand that the system, as I've designed it, is entirely dynamic. You directly see the interaction of the (WP), (BP), and (SP) settings. Some might say it's not very 'professional' (in terms of code), but I haven't found any other solutions that work. It is imperative that the GHS algorithm be activated in order to calculate and see the influence of (BP) and (WP) and examine the histogram (I recommend doing it in 'working profile' mode with gamma=1) - before any significant action on 'Stretch factor (D)'. ‘D = 0.001’ is a very low value that can be considered negligible (in terms of stretch), but it allows the algorithm to function. At this value, to ensure the impact of (BP) and (WP) is visible, some sliders are deactivated so as not to influence the result (e.g. Stretch regularization & Midtones).
 
 The problem (not just that of labels and tooltips - labels and tooltips are difficult to write because you have to try to convey something else) is complex. Wanting to create a dynamic system that calculates (BP), (WP), and (SP) in real time and allows for inverse operation (Inverse GHS) is difficult; I'm not trying to be pretentious. However, it's completely different from anything being done elsewhere. I'm not saying that what is done elsewhere (in RawTherapee or other software...) is less good or bad, but it is very different.
 
@@ -4431,7 +4571,7 @@ alt="Ghs-example1.jpg" /> In this first step:
 
 **Recommendations**
 
-- It is preferable to use GHS as the first RT-spot; this will allow us to resolve the problem of equilibria due to deviations from [0 1] 
+- It is preferable to use GHS as the first Global RT-spot; this will allow us to resolve the problem of equilibria due to deviations from [0 1] (32-bit real format)
   of the values ​​of the Black point (linear BP) and White point (linear WP). In fact, GHS behaves like a pre-tone-mapper. Black point correction
   (linear BP) in Raw corresponds roughly to Raw Black Point > Dehaze (Raw Tab), while White point correction (linear WP) can be considered
   a better use of Raw White Points (Raw Tab). Ideally, GHS would have been developed using raw data, but this option would have two major
@@ -4568,8 +4708,8 @@ To modify the primaries or adjust the 'Dominant colors', you must change the sel
   especially for (WP linear) and (SP). Find a balanced image by adjusting Stretch Factor (D) and Local Intensity (b). You can also use the other
   available settings: Protect Shadows (LP), Protect Highlights (HP), Stretch Regularization & Midtones, and Highlight Attenuation. The goal is to
   obtain an acceptable image for subsequent enhancement; of course, it can be excellent after GHS processing. The general objectives are:
-  a) data optimization to fit within the interval [0-1] - with no data out of gamut, the most important; b) a histogram without major defects;
-  c) a balance of luminance, contrast, and color (gamut, colorimetry, etc.).
+  a) data optimization to fit within the interval [0, 1] (32-bit real format) - with no data out of gamut, the most important; b) a histogram without major defects;
+  b) a balance of luminance, contrast, and color (gamut, colorimetry, etc.).
 - Then use Abstract Profile, specifically: a) Gamma/Slope to adjust tones; b) Contrast Enhancement to adjust local contrast; 
   c) Primaries & Illuminant if necessary to correct colors (purity, saturation, dominant color), in particular if the illuminants are
   very far from the 'Daylight' or 'BlackBody' references, for example LED or Halogen. Of course, you can also use Selective Editing >
@@ -6362,7 +6502,7 @@ equivalent in the main-menu "Wavelet levels" (Advanced tab) and has a
 similar degree of complexity. It targets the local-contrast effect on
 edges and has the same controls as its main-menu equivalent.
 
-- [Edge sharpness](wavelet_levels#edge_sharpness_module)
+- [Edge sharpness](wavelet_levels#edge-sharpness-module)
 
 In addition, it benefits from the specific functions in Local
 Adjustments such as scope, transitions, multiple selections etc.

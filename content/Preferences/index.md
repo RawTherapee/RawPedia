@@ -11,10 +11,10 @@ toc: true
 ---
 
 You can access the Preferences window by clicking on the Preferences
-button [preferences](/static/images/Preferences.png) which
+button ![preferences](preferences.png "preferences.png") which
 is either in the bottom-left corner of the RawTherapee window, or the
 top-right one, depending on your
-[Editor tab mode layout](the_image_editor_tab#editor_tab_modes).
+[Editor tab mode layout](editor#editor-tab-modes).
 
 ## About
 
@@ -80,10 +80,10 @@ right tool panel above the tools.
 
 - Show Filmstrip Toolbar
 
-<figure>
-<img src="/images/Rt_setm_fb.png" title="Rt_setm_fb.png" />
+
+![](rt_setm_fb.png "rt_setm_fb.png")
 <figcaption>Rt_setm_fb.png</figcaption>
-</figure>
+
 
 
 The Filmstrip is a narrow panel which you can toggle to appear within
@@ -97,8 +97,8 @@ toolbar" [keyboard shortcut](keyboard_shortcuts).
 
 - Compact Toolbars in File Browser
 
-![](/images/Single-row-file-browser-toolbar-off.png "Single-row-file-browser-toolbar-off.png")
-![](/images/Single-row-file-browser-toolbar-on.png "Single-row-file-browser-toolbar-on.png")
+![](single-row-file-browser-toolbar-off.png "single-row-file-browser-toolbar-off.png")
+![](single-row-file-browser-toolbar-on.png "single-row-file-browser-toolbar-on.png")
 
 
 Enable this option if you have a high resolution screen to merge all the
@@ -148,14 +148,12 @@ A restart is required for these changes to take effect.
 
 ### Appearance
 
-<figure>
-<img src="/images/Image_editor.png"
-title="The Image Editor tab showing: (1) the preview background, (2) the crop mask, (3) lockable color pickers and (4) buttons which toggle the color of the preview background between black, white and theme-based." />
+
+![](image_editor.png "the image editor tab showing: (1) the preview background, (2) the crop mask, (3) lockable color pickers and (4) buttons which toggle the color of the preview background between black, white and theme-based.")
 <figcaption>The Image Editor tab showing: (1) the preview background,
 (2) the crop mask, (3) lockable color pickers and (4) buttons which
 toggle the color of the preview background between black, white and
 theme-based.</figcaption>
-</figure>
 
 - Theme
 
@@ -199,30 +197,29 @@ as it allows the cropped-off part of the photo to remain somewhat
 visible (2), so that you can move the crop around to find the best
 composition (hold the **Shift** key and move the crop with the mouse).
 
-<figure>
-<img src="/images/Image_editor_navigator.png"
-title="The Image Editor tab showing: (1) the Navigator panel, (2) the Navigator guide which marks the area currently visible in the main preview when zoomed-in." />
+
+![](image_editor_navigator.png "the image editor tab showing: (1) the Navigator panel, (2) the Navigator guide which marks the area currently visible in the main preview when zoomed-in.")
 <figcaption>The Image Editor tab showing: (1) the Navigator panel, (2)
 the Navigator guide which marks the area currently visible in the main
 preview when zoomed-in.</figcaption>
-</figure>
+
 
 - Navigator guide color
 
 
 Adjust the color and transparency of the frame (marked "2" in the second
 screenshot) visible in the
-[Navigator](the_image_editor_tab#navigator) panel (marked
+[Navigator](editor#navigator) panel (marked
 "1") when the main preview is zoomed-in.
 
-<figure>
-<img src="/images/Rt56_hidpi.png" title="Rt56_hidpi.png" />
+
+![](rt56_hidpi.png "rt56_hidpi.png")
 <figcaption>Rt56_hidpi.png</figcaption>
-</figure>
+
 
 ### Clipping Indication
 
-The clipped [shadow](/static/images/Warning-shadows.png) and [highlight](/static/images/Warning-highlights.png) indicators in the Editor allow you to easily see which areas of the image are too dark or too bright. Highlighted areas are shaded according to the much they transgress the thresholds.
+The clipped ![shadow.png](warning-shadows.png "warning-shadows.png") and ![highlight](warning-highlights.png "warning-highlights.png") indicators in the Editor allow you to easily see which areas of the image are too dark or too bright. Highlighted areas are shaded according to the much they transgress the thresholds.
 
 The thresholds for these indicators are defined in Preferences > General.
 
@@ -230,7 +227,7 @@ The clipped shadow indicator will highlight areas where all three channels fall 
 
 The clipped highlight indicator will highlight areas where at least one channel lies at or above the specified highlight threshold. If you want to see only where all channels are clipped, then enable the luminosity preview mode in addition to the clipped highlight indicator.
 
-Clipping is calculated using data which depends on the state of the gamut button Gamut-hist.png which you can toggle above the main preview in the Editor tab. When the gamut button is enabled the working profile is used, otherwise the gamma-corrected output profile is used. 
+Clipping is calculated using data which depends on the state of the gamut button ![](gamut-hist.png "gamut-hist.png") which you can toggle above the main preview in the Editor tab. When the gamut button is enabled the working profile is used, otherwise the gamma-corrected output profile is used. 
 
 ### Pan Rate Amplification
 
@@ -248,36 +245,35 @@ when zoomed out.
 When "Remember zoom % and pan offset" is enabled, when you open the next
 image RawTherapee will try to show the same area at the same zoom level
 as the current image. This only works in "Single Editor Tab Mode" and
-when "[Demosaicing method used for the preview at \<100%
-zoom](Preferences#Preview_Demosaicing_Method.md)" is set to "As
+when Demosaicing method used for the preview at \<100%
+zoom is set to "As
 in PP3".
 
 ### External Editor
 
-<figure>
-<img src="/images/Rt510_preferences_external_editor.png"
-title="Rt510_preferences_external_editor.png" />
+
+![](rt510_preferences_external_editor.png "rt510_preferences_external_editor.png")
 <figcaption>Rt510_preferences_external_editor.png</figcaption>
-</figure>
+
 
 RawTherapee can send the processed image directly to an external
 program, e.g. an image editor, an image viewer or a script. This is done
 using the
-![<File:Image-editor.png>](Image-editor.png "File:Image-editor.png")
-"[Edit Current Image in External Editor](edit_current_image_in_external_editor)" button in the
+![<image-editor.png](image-editor.png "image-editor.png")
+"[edit current image in external editor](edit_current_image_in_external_editor)" button in the
 Editor tab under the main preview - see the [Saving](saving)
 article. It is here in Preferences where you can customize which program
 the processed image is to be sent to when you click the button.
 
 To get started, click the
-![<File:Add-small.png>](/images/Add-small.png "File:Add-small.png") plus button.
+![add-small.png](add-small.png "add-small.png") plus button.
 This will add a new entry to the list. Then, click Change Application or
 Change Executable to select the external editor. The Change Application
 button opens a list of installed applications to choose from, while the
 Change Executable button opens an executable file selector. Multiple
 external editors can be added this way. To remove an editor, select the
 entry in the list and click the
-![<File:Remove-small.png>](/images/Remove-small.png "File:Remove-small.png")
+![remove-small.png](remove-small.png "remove-small.png")
 minus button.
 
 The external editor names and commands can be edited directly by double
@@ -306,15 +302,15 @@ Specify which profile RawTherapee is to use when opening a raw or
 non-raw photo.
 
 - The default processing profile **for raw photos** as of RawTherapee
-  5.4 is "[Auto-Matched Curve](auto-matched_curve) - ISO
+  5.4 is 'Auto-Matched Tone Curve' ISO
   Low".
 - The default processing profile **for non-raw photos** (such as JPEG,
-  TIFF or PNG) is "[Neutral](neutral)". The "Neutral" profile
+  TIFF or PNG) is Neutral. The "Neutral" profile
   just loads the photo as it is, without applying any changes.
 
 To have processing profiles you have made yourself appear in the list,
 save them to the "*profiles*" sub-folder within the "*config*" folder.
-You can find out where it is on the [file paths](file_paths#processing_profiles) page.
+You can find out where it is on the [file paths](file_paths#processing-profiles) page.
 
 The special entry "Dynamic" activates the support for
 [Dynamic Processing Profiles](dynamic_processing_profiles).
@@ -338,7 +334,7 @@ correction parameters or noise reduction based on image properties. It
 is called just once on the first edit of the picture, or called manually
 from the context menu when right-clicking on a thumbnail in the
 [File Browser](the_file_browser_tab) or
-[Filmstrip](the_image_editor_tab#the_filmstrip)
+[Filmstrip](editor#the-filmstrip)
 
 <b>Note:</b> You are responsible for using double quotes where necessary
 if you're using paths containing spaces.
@@ -428,7 +424,7 @@ and how it should be displayed.
 
 Adjust the grouping of the right-click context menu in the
 [File Browser](the_file_browser_tab) (and
-[Filmstrip](the_image_editor_tab#the_filmstrip)).
+[Filmstrip](editor#the-filmstrip)).
 
 ### Parsed Extensions
 
@@ -437,7 +433,7 @@ Choose which files are recognized as images and displayed in the
 set by default, except for PNG which is disabled by default.
 
 If a desired extension is missing you can easily add it by clicking the
-"Add" ![<File:Add-small.png>](/images/Add-small.png "File:Add-small.png")
+"Add" ![add-small.png>](add-small.png "add-small.png")
 button.
 
 Some users reported that their Parsed Extensions panel is empty. This
@@ -478,8 +474,10 @@ Standard locations where color profiles are stored:
 
 Windows
     `C:\Windows\system32\spool\drivers\color`
+
 Linux
     `/usr/share/color/icc/`
+
 macOS
     `/library/ColorSync/Profiles/Displays/`
 
@@ -549,7 +547,7 @@ When in the "Printer (Soft-Proofing)" section, the "source" is the image
 data at the end of the pipeline, and the "destination" is the selected
 printer profile's color space.
 
-:; Relative Colorimetric
+   Relative Colorimetric
 
 
 
@@ -558,7 +556,7 @@ color space will be shown using the nearest in-gamut color without
 affecting other in-gamut colors. The white point will be corrected. This
 is the default option and works with all profiles.
 
-:; Perceptual
+   Perceptual
 
 
 
@@ -572,7 +570,7 @@ the required gamut mapping tables - most ICC profiles do not, and in
 those cases "relative colorimetric" will be silently used instead (this
 is standard behavior across most software).
 
-:; Absolute Colorimetric
+   Absolute Colorimetric
 
 
 
@@ -593,7 +591,7 @@ dark areas) at the expense of less color correctness.
 ## Batch Edit Tab
 
 Batch editing is making adjustments to more than one image at the same
-time. This is done through the [Batch Edit](the_file_browser_tab#batch_adjustments_-_sync) tab in
+time. This is done through the [Batch Edit](file_browser#batch-adjustments---sync) tab in
 the File Browser.
 
 The tool panel in the Batch Edit tab looks similar to the tool panel
@@ -631,7 +629,7 @@ This mode may also be understood as "relative". Modifying sliders which
 are set to the "Add" mode will result in the value of the modification
 being added to the existing value. For example, if you select two images
 by holding the **Ctrl** modifier key, one image which has an
-[Exposure#Exposure_Compensation Exposure Compensation](exposure#exposure_compensation_exposure_compensation)
+[Exposure#Exposure_Compensation Exposure Compensation](exposure#exposure-compensation)
 of -0.5 EV and the other which has +1.0 EV, moving the "Exposure
 Compensation" slider up to +0.3 will result in setting a value of -0.2
 EV for the first image and +1.3 EV for the second one.
@@ -692,7 +690,7 @@ between them in the Editor.
 ### Inspect
 
 Most raw files contain an embedded JPEG preview image. To show that
-image in the [Inspect](file_browser#inspect) tab it needs to
+image in the [Inspect](file_browser) tab it needs to
 be extracted, which takes a fraction of a second. The "Maximum number of
 cached images" setting lets you specify how many of the last-viewed
 embedded images are kept in RAM, so that if you view the previous image
@@ -701,7 +699,7 @@ access it from RAM.
 
 The "Image to show" option lets you decide whether to use the embedded
 JPEG image or to render one based on the real raw data using the
-"[Neutral](neutral)" processing profile. Using the embedded
+"Neutral" processing profile. Using the embedded
 image is faster than rendering from the real raw data.
 
 ### Threads

@@ -23,20 +23,33 @@ images seamlessly blend into one another.
 
 <div align="center">
 
-<File:Batcat.jpg%7CThis> is a raw file of a scene with a very high
+![](batcat.jpg).
+
+This is a raw file of a scene with a very high
 dynamic range. Notice that the histogram shows clipped shadows and
-highlights. <File:Batcat.jpg%7CThe> raw file does however contain data
+highlights. 
+
+![](batcat.jpg). 
+
+The raw file does however contain data
 across the whole dynamic range, including those shadows and highlights
 which appear clipped. We know this to be the case because adjusting
 exposure compensation in RawTherapee reveals those details. However,
 there are situations when one needs to manipulate the image as little as
 possible at this point, which precludes manipulating the exposure
 compensation or performing dynamic range compression.
-<File:Batcat.jpg%7CWhen> saved to an ordinary 16-bit TIFF file, what
+
+![](batcat.jpg)
+
+When saved to an ordinary 16-bit TIFF file, what
 appeared clipped before is now really clipped - the data is lost, one
 cannot recover the shadows nor the highlights from this saved TIFF file.
 Here an exposure compensation of -2EV was performed in GIMP, and the
-results are unusable. <File:Batcat.jpg%7CThe> solution is to apply this
+results are unusable. 
+
+![](batcat.jpg).
+
+ The solution is to apply this
 "Unclipped" profile, as described below in the "Usage" section, and save
 to a floating-point 16-bit or 32-bit TIFF file. The resulting TIFF file
 contains data across the whole dynamic range, and even strong exposure
@@ -49,13 +62,13 @@ tools or settings are known to be incompatible with saving unclipped
 images in RawTherapee 5.6, and so are disabled by this processing
 profile:
 
-- [Exposure tone curves](exposure#tone_curves),
+- [Exposure tone curves](exposure#tone-curves),
 - [Vibrance](vibrance),
 - Before/After curves in the
   [Black-and-White](black-and-white) tool,
 - [Film Simulation](film_simulation),
 - [RGB Curves](rgb_curves) in luminosity mode,
-- [DCP look table](color_management#use_dcp.27s_look_table),
+- [DCP look table](color_management#dcp-look-table),
 - [CIECAM02](ciecam02)
 
 ## Usage
@@ -65,14 +78,14 @@ profile:
     that your output ICC profile is either v4, or a linear tone response
     curve v2.
     - If you want to apply this profile and reset all tools to safe
-      default values, then set the [processing profile fill mode](sidecar_files_-_processing_profiles#partial_processing_profiles_and_fill_modes)
+      default values, then set the [processing profile fill mode](sidecar_files_-_processing_profiles#partial-processing-profiles-and-fill-modes)
       to "Filled"
-      ![<File:Profile-filled.png>](/images/Profile-filled.png "File:Profile-filled.png")
+      ![<File:profile-filled.png>](/images/profile-filled.png "File:profile-filled.png")
       before applying this profile.
     - If you want to apply this profile while preserving existing
       adjustments, then set the processing profile fill mode to
       "Preserve"
-      ![<File:Profile-partial.png>](/images/Profile-partial.png "File:Profile-partial.png")
+      ![<File:profile-partial.png>](/images/profile-partial.png "File:profile-partial.png")
       before applying this profile.
 2.  Save the image as either a 16-bit floating-point TIFF or a 32-bit
     floating-point TIFF.

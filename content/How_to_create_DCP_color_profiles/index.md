@@ -98,9 +98,9 @@ Find out more:
 
 ## Shooting the Color Target
 
-![](/images/PENTAX_K10D_daylight_london_summer.jpg "PENTAX_K10D_daylight_london_summer.jpg")
-![](/images/Colortarget_glare.png "Colortarget_glare.png")
-![](/images/Gluehlampe_01_KMJ.png "Gluehlampe_01_KMJ.png")
+![](pentax_k10d_daylight_london_summer.jpg "pentax_k10d_daylight_london_summer.jpg")
+![](colortarget_glare.png "colortarget_glare.png")
+![](722px-gluehlampe_01_kmj.png "722px-gluehlampe_01_kmj.png")
 
 This guide assumes you use the X-Rite ColorChecker Passport, though you
 can use any supported color target. If using the X-Rite ColorChecker
@@ -227,7 +227,7 @@ open-source alternative is using DCamProf.
 Simply install the X-Rite ColorChecker Passport software bundled with
 your chart (it works in Linux too using [wine](http://www.winehq.org/),
 just follow the same steps as outlined for
-[installing Adobe DNG Converter in Linux](how_to_convert_raw_formats_to_dng#installing_adobe_dng_converter_in_linux))
+[installing Adobe DNG Converter in Linux](how_to_convert_raw_formats_to_dng#installing-adobe-dng-converter-in-linux))
 and open your shot in it. It expects the shot to be in the DNG format,
 so you should first [convert it to DNG](how_to_convert_raw_formats_to_dng). Using it is
 straightforward, it's intuitive.
@@ -259,16 +259,15 @@ distributions, such as Gentoo and Sabayon where the "scanin" executable
 is called `argyll-scanin`, but not by others, such as Ubuntu where it is
 called just `scanin`. Adjust accordingly.
 
-<figure>
-<img src="/images/Daylight_crop.jpg" title="Daylight_crop.jpg" />
+
+![](daylight_crop.jpg "daylight_crop.jpg")
 <figcaption>Daylight_crop.jpg</figcaption>
-</figure>
 
 To generate a dual-illuminant DCP profile from two ColorChecker Passport
 shots:
 
 1.  Take two photographs of the color target as described above in the
-    [Shooting the color chart](how_to_create_dcp_color_profiles#shooting_the_color_chart)
+    [Shooting the color chart](how_to_create_dcp_color_profiles#shooting-the-color-target)
     section.
 2.  For each of the two photos, do the following:
     1.  Open the photo in the latest version of RawTherapee,

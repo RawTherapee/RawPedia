@@ -10,8 +10,8 @@ tags:
 toc: true
 ---
 
-<img src="/images/Rt_haldclut_london.jpg" title="Rt_haldclut_london.jpg"
-width="900" alt="Rt_haldclut_london.jpg" /> The *Film Simulation* tool
+![rt_haldclut_london.jpg](/images/rt_haldclut_london.jpg "rt_haldclut_london.jpg")
+The *Film Simulation* tool
 allows you to match the colors of a photo to a reference image with a
 single click. This tool requires the use of reference images in the
 HaldCLUT pattern, in either PNG or TIFF format. Each HaldCLUT image
@@ -54,7 +54,7 @@ folder as suggested, keeping only HaldCLUT images in it.
 
 ## How It Works
 
-![](/images/Hald_CLUT_Identity_12.png "Hald_CLUT_Identity_12.png") The Film
+![](/images/hald_clut_identity_12.png "hald_clut_identity_12.png") The Film
 Simulation tool uses specially prepared images in what is called a
 HaldCLUT pattern. "CLUT" means "Color Look-Up Table", while what "Hald"
 means is anyone's guess. A HaldCLUT image contains a set of gradients of
@@ -159,7 +159,7 @@ with the terms "assign color profile" vs "convert to color profile" from
 GIMP or Photoshop - which color profile is assigned does not matter
 because it does not alter pixel values, but converting matters because
 then the pixel values change. When editing the HaldCLUT image in
-RawTherapee, the choice of [output color profile](color_management#output_profile) matters because it
+RawTherapee, the choice of [output color profile](color_management#output-profile) matters because it
 alters pixel values of the saved image. As the identity image provided
 by us or generated according to our recipe uses the sRGB primary
 chromaticities, so you should use RTv2_sRGB or RTv4_sRGB when saving it
@@ -223,7 +223,7 @@ collection.
 
 If you would like to compare the effects of several specific HaldCLUTs,
 and they are not consecutive in the combobox, an easy way to switch
-between them is by [taking a snapshot](the_image_editor_tab#snapshots) after applying
+between them is by [taking a snapshot](editor#snapshots) after applying
 each, and then just clicking on the snapshots.
 
 ## RawTherapee Film Simulation Collection

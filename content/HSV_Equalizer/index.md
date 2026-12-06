@@ -9,7 +9,7 @@ tags:
 toc: true
 ---
 
-![](/images/HSV_color_solid_cylinder_alpha_lowgamma.png "HSV_color_solid_cylinder_alpha_lowgamma.png")
+![](/images/1280px-hsv_color_solid_cylinder_alpha_lowgamma.png "1280px-hsv_color_solid_cylinder_alpha_lowgamma.png")
 The *HSV Equalizer* (Hue, Saturation and Value) works in the
 [HSV color space](https://en.wikipedia.org/wiki/HSL_and_HSV). Use it to selectively
 change colors, e.g. make the sky more dramatic by making it somewhat
@@ -25,7 +25,7 @@ setting [Saturation](exposure#saturation) in the
 [Exposure](exposure) tool to -100.
 
 There is a description of how the
-[flat curve type](general_comments_about_some_toolbox_widgets#the_flat_curve)
+[flat curve type](general_comments_about_some_toolbox_widgets#the-flat-curve)
 works in the
 [General Comments About Some Toolbox Widgets](general_comments_about_some_toolbox_widgets)
 chapter.
