@@ -104,7 +104,7 @@ blank = page exists and has not been checked
 | Main Page                                             |     |     |     |     |     |     |     |     |
 | Main Page jp                                          |     |     |     |     |     |     |     |     |
 | Main Page pt                                          |     |     |     |     |     |     |     |     |
-| Making a Portable Installation                        |     |     |     |     |     |     |     |     |
+| Making a Portable Installation                        | ✅  | ✅  |     | 🔺  |     |     |     | 🔺  |
 | Metadata Copy Mode                                    |     |     |     |     |     |     |     |     |
 | Nitidezza                                             |     |     |     |     |     |     |     |     |
 | Noise Reduction                                       |     |     |     |     |     |     |     |     |

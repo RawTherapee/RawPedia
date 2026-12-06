@@ -2,6 +2,7 @@
 title: Wavelet Levels
 aliases: 
     - wavelet
+    - wavelets
 contributors:
   - DrSlony
   - Thanatomanic
